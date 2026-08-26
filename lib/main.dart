@@ -6,7 +6,9 @@ import 'package:image_picker/image_picker.dart';
 void main() {
   runApp(const MainApp());
 }
-
+ final TextEditingController nomeController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
 
@@ -42,6 +44,47 @@ class _PerfilPageState extends State<PerfilPage> {
     }
   }
 
+
+Future<void> tirarFoto()async{
+final XFile? imagem = await picker.pickImage(
+      source: ImageSource.camera,
+    );
+
+    if (imagem != null) {
+      setState(() {
+        fotoPerfil = File(imagem.path);
+      });
+    }
+}
+
+void mostrarOpcoesFoto(){
+  showModalBottomSheet(
+    context: context,
+    builder: (context){
+      return SafeArea(
+        child: Wrap(
+         children: [
+          ListTile(
+            leading: const Icon(Icons.photo_library),
+            title: const Text('Tirar Foto'),
+            onTap: () => {
+              Navigator.pop(context),
+              tirarFoto()
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.photo_library),
+            title: const Text(' Abrir Galeria'),
+            onTap: () => {
+              Navigator.pop(context),
+              escolherDaGaleria()
+            },
+          )
+         ],
+        ),);
+    });
+}
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -66,18 +109,30 @@ class _PerfilPageState extends State<PerfilPage> {
 
             const SizedBox(height: 20),
 
-            const Text(
-              'Teste',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
+            TextField(
+              controller: nomeController,
+              decoration: const InputDecoration(
+                labelText: 'nome',
+                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.person)
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            TextField(
+              controller: emailController,
+              decoration: const InputDecoration(
+                labelText: 'nome',
+                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.email)
               ),
             ),
 
             const SizedBox(height: 10),
 
             ElevatedButton.icon(
-              onPressed: escolherDaGaleria,
+              onPressed: mostrarOpcoesFoto,
               icon: const Icon(Icons.camera_alt),
               label: const Text('Alterar foto'),
             ),
